@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Speaking Masterclass | Merit College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-900: #0f2c1f; --green-800: #163826; --green-700: #1f4b31; --green-600: #2c6a43;
+      --green-100: #eef6f0; --cream: #f7f4ec; --gold: #c9a45f; --gold-soft: #e8d8b2;
+      --text: #163022; --muted: #607567; --white: #ffffff; --border: rgba(22, 56, 38, 0.12);
+      --shadow: 0 24px 60px rgba(11, 33, 23, 0.12); --radius-xl: 28px; --radius-lg: 20px; --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', sans-serif; color: var(--text); background: linear-gradient(180deg, #f9fbf8 0%, #f4f7f3 100%); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(247, 244, 236, 0.88); border-bottom: 1px solid rgba(22, 56, 38, 0.08); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark { width: 62px; height: 62px; border-radius: 50%; background: var(--white); display: grid; place-items: center; overflow: hidden; box-shadow: 0 10px 25px rgba(15, 44, 31, 0.12); border: 1px solid rgba(22, 56, 38, 0.08); flex-shrink: 0; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 4px; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--green-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+    .header-contact { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; border: 0; cursor: pointer; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(15, 44, 31, 0.12); }
+    .btn-primary { background: linear-gradient(135deg, var(--green-700), var(--green-900)); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--green-900); border: 1px solid rgba(22, 56, 38, 0.12); }
+    .hero { position: relative; overflow: hidden; padding: 72px 0 34px; background: radial-gradient(circle at top right, rgba(201, 164, 95, 0.18), transparent 30%), linear-gradient(135deg, #f8f6ef 0%, #edf5ef 50%, #f7faf8 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(22, 56, 38, 0.08); color: var(--green-700); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
+    .hero h1 { margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(42px, 7vw, 78px); line-height: 0.97; letter-spacing: -0.04em; color: var(--green-900); }
+    .hero-lead { margin: 22px 0 0; max-width: 740px; font-size: 18px; line-height: 1.8; color: #486252; }
+    .hero-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .point { background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(22, 56, 38, 0.08); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(18, 44, 30, 0.05); }
+    .point strong { display: block; font-size: 24px; line-height: 1; color: var(--green-900); margin-bottom: 8px; }
+    .point span { display: block; font-size: 13px; line-height: 1.55; color: var(--muted); font-weight: 600; }
+    .hero-card { background: linear-gradient(180deg, rgba(15, 44, 31, 0.98), rgba(24, 61, 41, 0.96)); color: var(--white); border-radius: 30px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; inset: auto -10% 55% auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 164, 95, 0.24), transparent 68%); pointer-events: none; }
+    .hero-card h3 { margin: 0 0 16px; font-size: 20px; line-height: 1.35; font-family: 'Playfair Display', serif; color: var(--gold-soft); }
+    .card-list { display: grid; gap: 14px; margin: 0 0 24px; padding: 0; list-style: none; }
+    .card-list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.9); }
+    .card-list li::before { content: "•"; color: var(--gold); font-size: 20px; line-height: 1; transform: translateY(2px); }
+    .micro-note { font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.66); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+    section { padding: 32px 0 20px; }
+    .section-head { max-width: 760px; margin-bottom: 26px; }
+    .section-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-600); margin-bottom: 10px; }
+    .section-head h2 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; color: var(--green-900); font-family: 'Playfair Display', serif; }
+    .section-head p { margin: 0; font-size: 17px; line-height: 1.8; color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .skill-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: 0 14px 38px rgba(18, 44, 30, 0.05); }
+    .skill-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--green-100); color: var(--green-700); font-size: 22px; margin-bottom: 16px; }
+    .skill-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--green-900); }
+    .skill-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .program-band { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: stretch; }
+    .program-main,.program-side { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 30px; box-shadow: 0 14px 40px rgba(18, 44, 30, 0.05); }
+    .program-main h3,.program-side h3 { margin: 0 0 18px; font-size: 24px; color: var(--green-900); font-family: 'Playfair Display', serif; }
+    .program-table { display: grid; gap: 14px; }
+    .program-row { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(22, 56, 38, 0.08); }
+    .program-row:last-child { border-bottom: none; }
+    .program-row .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 800; color: var(--green-600); padding-top: 3px; }
+    .program-row .value { font-size: 16px; line-height: 1.8; color: var(--text); font-weight: 500; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .tag { padding: 10px 14px; border-radius: 999px; background: var(--green-100); color: var(--green-700); font-size: 13px; font-weight: 700; }
+    .mentor-card { background: linear-gradient(180deg, #173728, #0f2c1f); color: var(--white); border-radius: 28px; padding: 30px; position: relative; overflow: hidden; min-height: 100%; }
+    .mentor-card::after { content: ""; position: absolute; right: -20px; bottom: -20px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 164, 95, 0.24), transparent 70%); }
+    .mentor-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(232,216,178,0.88); font-weight: 800; margin-bottom: 14px; }
+    .mentor-name { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1; color: var(--white); font-family: 'Playfair Display', serif; }
+    .mentor-subtitle { margin: 0 0 16px; font-size: 18px; color: var(--gold-soft); font-weight: 700; }
+    .mentor-credentials { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; position: relative; z-index: 1; }
+    .mentor-credentials li { padding-left: 18px; position: relative; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.9); }
+    .mentor-credentials li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); position: absolute; left: 0; top: 11px; }
+    .outcome-wrap { background: linear-gradient(135deg, #f7f4ec, #eef6f0); border: 1px solid rgba(22, 56, 38, 0.08); border-radius: var(--radius-xl); padding: 30px; }
+    .outcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+    .outcome-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(22,56,38,0.08); border-radius: 20px; padding: 22px; }
+    .outcome-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--green-900); }
+    .outcome-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .final-stage { margin-top: 22px; background: linear-gradient(135deg, var(--green-900), var(--green-700)); color: var(--white); border-radius: 22px; padding: 24px; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+    .stage-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,0.12); font-size: 28px; }
+    .final-stage h3 { margin: 0 0 8px; font-size: 22px; color: var(--gold-soft); font-family: 'Playfair Display', serif; }
+    .final-stage p { margin: 0; font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.9); }
+    .cta { padding: 34px 0 80px; }
+    .cta-box { background: linear-gradient(135deg, #112d20, #1c4730); border-radius: 30px; padding: 34px; color: var(--white); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; box-shadow: var(--shadow); }
+    .cta-box h2 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; color: var(--white); font-family: 'Playfair Display', serif; }
+    .cta-box p { margin: 0; font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 640px; }
+    .contact-panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 24px; }
+    .contact-row { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.9); }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(232,216,178,0.8); font-weight: 800; margin-bottom: 5px; }
+    .footer { padding: 0 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(7, 18, 12, 0.62); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120; }
+    .modal-overlay.open { display: flex; }
+    .modal { width: min(760px, 100%); max-height: 92vh; overflow: auto; background: var(--white); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.22); border: 1px solid rgba(22,56,38,0.1); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 24px 12px; }
+    .modal-title { margin: 0; font-size: 28px; color: var(--green-900); font-family: 'Playfair Display', serif; }
+    .modal-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .icon-btn { border: 0; background: var(--green-100); color: var(--green-900); width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+    .application-form { padding: 8px 24px 24px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: grid; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; color: var(--green-600); }
+    .field input,.field select,.field textarea { width: 100%; border: 1px solid rgba(22,56,38,0.14); border-radius: 14px; padding: 14px 16px; font: inherit; color: var(--text); background: #fff; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+    .helper-text { font-size: 12px; line-height: 1.7; color: var(--muted); max-width: 420px; }
+    @media (max-width: 1060px) {
+      .hero-grid,.program-band,.cta-box,.skills-grid,.outcome-grid,.hero-points { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--max), calc(100% - 24px)); }
+      .header-inner { padding: 12px 0; align-items: flex-start; }
+      .header-actions { width: 100%; justify-content: flex-start; }
+      .program-row { grid-template-columns: 1fr; gap: 8px; }
+      .hero { padding-top: 36px; }
+      .hero-card,.program-main,.program-side,.outcome-wrap,.cta-box,.contact-panel,.mentor-card { padding: 22px; }
+      .btn { width: 100%; }
+      .header-actions .btn { width: auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .modal-header,.application-form { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="assets/merit-college-logo.png" alt="Merit College logo" onerror="this.style.display='none'; this.parentElement.textContent='M'; this.parentElement.style.fontFamily='Playfair Display, serif'; this.parentElement.style.fontSize='24px'; this.parentElement.style.fontWeight='800'; this.parentElement.style.background='linear-gradient(135deg, #1f4b31, #0f2c1f)'; this.parentElement.style.color='#e8d8b2';" />
+        </div>
+        <div>
+          <div class="brand-kicker">Merit College</div>
+          <div class="brand-title">Public Speaking Masterclass</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="header-contact" data-content="headerContact">North York, Ontario</div>
+        <a class="btn btn-secondary" href="#program">View Program</a>
+        <button class="btn btn-primary" type="button" data-open-apply>Apply / Book Consultation</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-content="heroEyebrow">Selective · Outcome-Driven · Admissions-Relevant</div>
+          <h1 data-content="heroTitle">Communication That Wins Decisions</h1>
+          <p class="hero-lead" style="margin-top:12px;font-weight:600;color:#2c6a43;" data-content="heroUrgency">Selective cohort · Limited seats · Next intake opening soon</p>
+          <p class="hero-lead" data-content="heroLead">This is not a general speaking class. It is a targeted training program for students who need to perform in high-stakes environments: competitive classrooms, interviews, panels, and selective admissions processes. Students learn to think under pressure, structure arguments, and communicate with authority.</p>
+          <div class="hero-points">
+            <div class="point" style="background:#fff7e6;border:1px solid #e8d8b2;"><strong data-content="point1Title">Limited Intake</strong><span data-content="point1Text">Small cohort model. Not all applicants are accepted.</span></div>
+            <div class="point"><strong data-content="point2Title">30 hrs</strong><span data-content="point2Text">Premium small-group training focused on structure, delivery, response, and performance.</span></div>
+            <div class="point"><strong data-content="point3Title">2 hrs</strong><span data-content="point3Text">Dedicated one-on-one coaching for individualized feedback and targeted refinement.</span></div>
+            <div class="point"><strong data-content="point4Title">Final Stage</strong><span data-content="point4Text">Students work toward a national public speaking competition stage presented by Merit College × UNICEF. Seats are limited and selection is based on student fit.</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3 data-content="impactTitle">Admissions-Relevant Impact</h3>
+          <ul class="card-list">
+            <li data-content="impact1">Stronger interview performance for selective schools and university programs.</li>
+            <li data-content="impact2">Clearer articulation in personal statements, presentations, and academic discussions.</li>
+            <li data-content="impact3">Improved ability to stand out in competitive environments where communication determines selection.</li>
+          </ul>
+          <div class="micro-note" data-content="impactNote">Designed for students aiming at top universities, leadership roles, and high-performance academic tracks.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-content="focusKicker">What This Actually Trains</div>
+          <h2 data-content="focusTitle">This is structured thinking + controlled communication.</h2>
+          <p data-content="focusText">The training emphasis is practical and transferable: students develop the communication habits needed to stand out in classrooms, panels, interviews, competitions, and public forums.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">①</div><h3 data-content="skill1Title">Build arguments</h3><p data-content="skill1Text">Learn how to structure ideas, develop a clear position, and turn vague thoughts into compelling, defensible arguments.</p></article>
+          <article class="skill-card"><div class="skill-icon">②</div><h3 data-content="skill2Title">Respond to challenges</h3><p data-content="skill2Text">Train to handle questions, pushback, and unexpected moments without losing composure or clarity.</p></article>
+          <article class="skill-card"><div class="skill-icon">③</div><h3 data-content="skill3Title">Control rhythm</h3><p data-content="skill3Text">Improve pacing, emphasis, pauses, and voice control so delivery feels intentional, stable, and persuasive.</p></article>
+          <article class="skill-card"><div class="skill-icon">④</div><h3 data-content="skill4Title">Lead with confidence</h3><p data-content="skill4Text">Develop stage presence and self-command so students can communicate with calm, authority, and authenticity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="container" style="margin-bottom:20px;">
+        <div class="note-box" style="background:#fff7e6;border:1px solid #e8d8b2;border-left:4px solid #c9a45f;padding:16px 20px;border-radius:8px;">
+          <strong>Who this is for:</strong> <span data-content="whoItsFor">Students targeting competitive universities, leadership roles, or environments where communication directly impacts selection and outcomes.</span>
+        </div>
+      </div>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-content="programKicker">Program Overview</div>
+          <h2 data-content="programTitle">A compact, premium-format public speaking program.</h2>
+          <p data-content="programText">Designed as a high-focus training experience rather than a casual enrichment class, this masterclass combines small-group instruction, individualized coaching, and a culminating public platform.</p>
+        </div>
+
+        <div class="program-band">
+          <div class="program-main">
+            <h3 data-content="familiesTitle">What families are enrolling in</h3>
+            <div class="program-table">
+              <div class="program-row"><div class="label">Format</div><div class="value" data-content="rowFormat">30 hours of premium small-group training + 2 hours of one-to-one coaching.</div></div>
+              <div class="program-row"><div class="label">Objective</div><div class="value" data-content="rowObjective">Train students to speak with confidence, structure ideas effectively, respond to questions, and communicate persuasively in different settings.</div></div>
+              <div class="program-row"><div class="label">Use Cases</div><div class="value" data-content="rowUseCases">School presentations, academic competitions, leadership forums, interviews, personal development, and future professional communication.</div></div>
+              <div class="program-row"><div class="label">Signature Outcome</div><div class="value" data-content="rowOutcome">Students prepare toward a final public stage connected to the Merit College × UNICEF national public speaking competition.</div></div>
+            </div>
+            <div class="tag-list">
+              <span class="tag" data-content="tag1">Small-group training</span>
+              <span class="tag" data-content="tag2">Individual coaching</span>
+              <span class="tag" data-content="tag3">Competitive expression</span>
+              <span class="tag" data-content="tag4">Leadership communication</span>
+            </div>
+          </div>
+
+          <div class="program-side">
+            <div class="mentor-card">
+              <div class="mentor-label" data-content="mentorLabel">Lead Public Speaking Instructor</div>
+              <h3 class="mentor-name" data-content="mentorName">Jerry Dai</h3>
+              <p class="mentor-subtitle" data-content="mentorSubtitle">Chief Mentor · Founder of English Remix</p>
+              <ul class="mentor-credentials">
+                <li data-content="mentor1">Guest professor at Renmin University of China, Central University of Finance and Economics, and Nankai University.</li>
+                <li data-content="mentor2">Author of the “North American Cultural Journey” series published by Foreign Language Teaching and Research Press.</li>
+                <li data-content="mentor3">Former English corporate trainer for ICBC for ten years.</li>
+                <li data-content="mentor4">Invited guest on CCTV CGTN.</li>
+                <li data-content="mentor5">Well-known bilingual radio host in Canada.</li>
+                <li data-content="mentor6">Named one of Canada’s Top 10 Outstanding Chinese Youth in 2012.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="outcome-wrap">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div class="section-kicker" data-content="outcomesKicker">Measured Outcomes</div>
+            <h2 data-content="outcomesTitle">What students leave with</h2>
+            <p data-content="outcomesText">This program is designed to produce measurable changes in how a student performs under evaluation—academically, socially, and in competitive selection contexts.</p>
+          </div>
+
+          <div class="outcome-grid">
+            <article class="outcome-card"><h3 data-content="outcome1Title">Academic readiness</h3><p data-content="outcome1Text">More confidence in seminars, class participation, presentations, and university-facing communication.</p></article>
+            <article class="outcome-card"><h3 data-content="outcome2Title">Competitive edge</h3><p data-content="outcome2Text">Better performance in speech settings, interview scenarios, and opportunities where expression influences selection.</p></article>
+            <article class="outcome-card"><h3 data-content="outcome3Title">Leadership presence</h3><p data-content="outcome3Text">A stronger ability to influence, persuade, and speak with credibility in public and professional contexts.</p></article>
+          </div>
+
+          <div class="final-stage">
+            <div class="stage-icon">🎤</div>
+            <div>
+              <h3 data-content="stageTitle">Final Public Stage</h3>
+              <p data-content="stageText">The program culminates in a real performance target: students work toward appearing on the stage of a national public speaking competition jointly presented by Merit College and UNICEF. This gives the training a visible goal, a stronger standard, and a meaningful public outcome.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container" style="margin-bottom:18px;">
+        <div style="font-size:14px;color:#2c6a43;font-weight:700;" data-content="ctaBadge">Limited intake. Applications reviewed for fit.</div>
+      </div>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 data-content="ctaTitle">Is your student ready to compete—and be selected?</h2>
+            <p data-content="ctaText">Apply or book a consultation to determine if this program is the right fit. Enrollment is selective and based on student readiness and goals. We can walk families through the training model, expected outcomes, and next steps for enrollment.</p>
+            <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" type="button" data-open-apply>Apply Now</button>
+              <a class="btn btn-secondary" href="tel:+14169012915">Call Admissions</a>
+            </div>
+          </div>
+          <div class="contact-panel">
+            <div class="contact-row"><span class="contact-label">Phone</span><a href="tel:+14169012915" data-content="phoneDisplay">+1 (416) 901-2915</a></div>
+            <div class="contact-row"><span class="contact-label">Website</span><a href="https://meritcollege.ca" target="_blank" rel="noreferrer" data-content="websiteDisplay">meritcollege.ca</a></div>
+            <div class="contact-row"><span class="contact-label">Location</span><span data-content="locationDisplay">400-180 Duncan Mill Rd, North York, ON M3B 1Z6</span></div>
+            <div class="contact-row"><span class="contact-label">Next Step</span><span data-content="nextStepText">Contact Merit College to reserve a consultation and discuss placement.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Merit College · Public Speaking Masterclass · Speak to Be Heard, Speak to Lead</div>
+  </footer>
+
+  <div class="modal-overlay" id="applyModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="applyModalTitle">Apply for the Public Speaking Masterclass</h3>
+          <p class="modal-subtitle">Complete the inquiry form below. Submissions will be captured by Netlify Forms after deployment.</p>
+        </div>
+        <button class="icon-btn" type="button" id="closeApplyModal" aria-label="Close form">×</button>
+      </div>
+
+      <form class="application-form" name="public-speaking-application" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="public-speaking-application" />
+        <input type="hidden" name="program" value="Public Speaking Masterclass" />
+        <input type="hidden" name="lead_source" value="landing-page" />
+        <input type="hidden" name="page_url" id="pageUrlField" value="" />
+        <input type="hidden" name="submitted_at" id="submittedAtField" value="" />
+        <input type="hidden" name="utm_source" id="utmSourceField" value="" />
+        <input type="hidden" name="utm_medium" id="utmMediumField" value="" />
+        <input type="hidden" name="utm_campaign" id="utmCampaignField" value="" />
+        <input type="hidden" name="utm_term" id="utmTermField" value="" />
+        <input type="hidden" name="utm_content" id="utmContentField" value="" />
+        <p style="display:none;"><label>Don’t fill this out if you're human: <input name="bot-field" /></label></p>
+
+        <div class="form-grid">
+          <div class="field"><label for="parentName">Parent Name</label><input id="parentName" name="parent_name" type="text" required /></div>
+          <div class="field"><label for="studentName">Student Name</label><input id="studentName" name="student_name" type="text" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+          <div class="field"><label for="contactPhone">Phone</label><input id="contactPhone" name="phone" type="tel" required /></div>
+          <div class="field"><label for="grade">Student Grade</label><select id="grade" name="grade" required><option value="">Select grade</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>Other</option></select></div>
+          <div class="field"><label for="goal">Primary Goal</label><select id="goal" name="primary_goal" required><option value="">Select goal</option><option>Interview readiness</option><option>Public speaking confidence</option><option>Competition preparation</option><option>Leadership development</option><option>University preparation</option></select></div>
+          <div class="field full"><label for="background">Student Background / Current Level</label><textarea id="background" name="student_background" placeholder="Tell us about the student's current speaking ability, school context, and any relevant experience."></textarea></div>
+          <div class="field full"><label for="notes">Questions or Notes</label><textarea id="notes" name="notes" placeholder="Anything you'd like our admissions team to know?"></textarea></div>
+        </div>
+
+        <div class="form-actions">
+          <div class="helper-text">After deployment on Netlify, you can enable email notifications for this form in the Netlify dashboard.</div>
+          <button class="btn btn-primary" type="submit">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CONTENT_PATH = 'content/public-speaking-masterclass.json';
+    const defaultContent = {"headerContact": "North York, Ontario", "heroEyebrow": "Selective · Outcome-Driven · Admissions-Relevant", "heroTitle": "Communication That Wins Decisions", "heroUrgency": "Selective cohort · Limited seats · Next intake opening soon", "heroLead": "This is not a general speaking class. It is a targeted training program for students who need to perform in high-stakes environments: competitive classrooms, interviews, panels, and selective admissions processes. Students learn to think under pressure, structure arguments, and communicate with authority.", "point1Title": "Limited Intake", "point1Text": "Small cohort model. Not all applicants are accepted.", "point2Title": "30 hrs", "point2Text": "Premium small-group training focused on structure, delivery, response, and performance.", "point3Title": "2 hrs", "point3Text": "Dedicated one-on-one coaching for individualized feedback and targeted refinement.", "point4Title": "Final Stage", "point4Text": "Students work toward a national public speaking competition stage presented by Merit College × UNICEF. Seats are limited and selection is based on student fit.", "impactTitle": "Admissions-Relevant Impact", "impact1": "Stronger interview performance for selective schools and university programs.", "impact2": "Clearer articulation in personal statements, presentations, and academic discussions.", "impact3": "Improved ability to stand out in competitive environments where communication determines selection.", "impactNote": "Designed for students aiming at top universities, leadership roles, and high-performance academic tracks.", "focusKicker": "What This Actually Trains", "focusTitle": "This is structured thinking + controlled communication.", "focusText": "The training emphasis is practical and transferable: students develop the communication habits needed to stand out in classrooms, panels, interviews, competitions, and public forums.", "skill1Title": "Build arguments", "skill1Text": "Learn how to structure ideas, develop a clear position, and turn vague thoughts into compelling, defensible arguments.", "skill2Title": "Respond to challenges", "skill2Text": "Train to handle questions, pushback, and unexpected moments without losing composure or clarity.", "skill3Title": "Control rhythm", "skill3Text": "Improve pacing, emphasis, pauses, and voice control so delivery feels intentional, stable, and persuasive.", "skill4Title": "Lead with confidence", "skill4Text": "Develop stage presence and self-command so students can communicate with calm, authority, and authenticity.", "whoItsFor": "Students targeting competitive universities, leadership roles, or environments where communication directly impacts selection and outcomes.", "programKicker": "Program Overview", "programTitle": "A compact, premium-format public speaking program.", "programText": "Designed as a high-focus training experience rather than a casual enrichment class, this masterclass combines small-group instruction, individualized coaching, and a culminating public platform.", "familiesTitle": "What families are enrolling in", "rowFormat": "30 hours of premium small-group training + 2 hours of one-to-one coaching.", "rowObjective": "Train students to speak with confidence, structure ideas effectively, respond to questions, and communicate persuasively in different settings.", "rowUseCases": "School presentations, academic competitions, leadership forums, interviews, personal development, and future professional communication.", "rowOutcome": "Students prepare toward a final public stage connected to the Merit College × UNICEF national public speaking competition.", "tag1": "Small-group training", "tag2": "Individual coaching", "tag3": "Competitive expression", "tag4": "Leadership communication", "mentorLabel": "Lead Public Speaking Instructor", "mentorName": "Jerry Dai", "mentorSubtitle": "Chief Mentor · Founder of English Remix", "mentor1": "Guest professor at Renmin University of China, Central University of Finance and Economics, and Nankai University.", "mentor2": "Author of the “North American Cultural Journey” series published by Foreign Language Teaching and Research Press.", "mentor3": "Former English corporate trainer for ICBC for ten years.", "mentor4": "Invited guest on CCTV CGTN.", "mentor5": "Well-known bilingual radio host in Canada.", "mentor6": "Named one of Canada’s Top 10 Outstanding Chinese Youth in 2012.", "outcomesKicker": "Measured Outcomes", "outcomesTitle": "What students leave with", "outcomesText": "This program is designed to produce measurable changes in how a student performs under evaluation—academically, socially, and in competitive selection contexts.", "outcome1Title": "Academic readiness", "outcome1Text": "More confidence in seminars, class participation, presentations, and university-facing communication.", "outcome2Title": "Competitive edge", "outcome2Text": "Better performance in speech settings, interview scenarios, and opportunities where expression influences selection.", "outcome3Title": "Leadership presence", "outcome3Text": "A stronger ability to influence, persuade, and speak with credibility in public and professional contexts.", "stageTitle": "Final Public Stage", "stageText": "The program culminates in a real performance target: students work toward appearing on the stage of a national public speaking competition jointly presented by Merit College and UNICEF. This gives the training a visible goal, a stronger standard, and a meaningful public outcome.", "ctaBadge": "Limited intake. Applications reviewed for fit.", "ctaTitle": "Is your student ready to compete—and be selected?", "ctaText": "Apply or book a consultation to determine if this program is the right fit. Enrollment is selective and based on student readiness and goals. We can walk families through the training model, expected outcomes, and next steps for enrollment.", "phoneDisplay": "+1 (416) 901-2915", "websiteDisplay": "meritcollege.ca", "locationDisplay": "400-180 Duncan Mill Rd, North York, ON M3B 1Z6", "nextStepText": "Contact Merit College to reserve a consultation and discuss placement."};
+    let pageContent = { ...defaultContent };
+
+    function applyContent() {
+      document.querySelectorAll('[data-content]').forEach((node) => {
+        const key = node.getAttribute('data-content');
+        if (Object.prototype.hasOwnProperty.call(pageContent, key)) {
+          node.textContent = pageContent[key] || '';
+        }
+      });
+
+      const phoneLink = document.querySelector('[data-content="phoneDisplay"]');
+      if (phoneLink) {
+        phoneLink.href = 'tel:' + (pageContent.phoneDisplay || '').replace(/[^\d+]/g, '');
+      }
+
+      const websiteLink = document.querySelector('[data-content="websiteDisplay"]');
+      if (websiteLink) {
+        const site = pageContent.websiteDisplay || '';
+        websiteLink.href = site.startsWith('http') ? site : 'https://' + site;
+      }
+    }
+
+    async function loadContent() {
+      try {
+        const response = await fetch(CONTENT_PATH, { cache: 'no-store' });
+        if (response.ok) {
+          const json = await response.json();
+          if (json && typeof json === 'object' && !Array.isArray(json)) {
+            pageContent = { ...defaultContent, ...json };
+          }
+        }
+      } catch (error) {
+        console.warn('Content JSON not found or invalid. Falling back to default content.', error);
+      }
+      applyContent();
+    }
+
+    function setTrackingFields() {
+      const params = new URLSearchParams(window.location.search);
+      const map = {
+        utm_source: 'utmSourceField',
+        utm_medium: 'utmMediumField',
+        utm_campaign: 'utmCampaignField',
+        utm_term: 'utmTermField',
+        utm_content: 'utmContentField'
+      };
+
+      Object.entries(map).forEach(([param, id]) => {
+        const node = document.getElementById(id);
+        if (node) node.value = params.get(param) || '';
+      });
+
+      const pageUrlField = document.getElementById('pageUrlField');
+      const submittedAtField = document.getElementById('submittedAtField');
+      if (pageUrlField) pageUrlField.value = window.location.href;
+      if (submittedAtField) submittedAtField.value = new Date().toISOString();
+    }
+
+    const applyModal = document.getElementById('applyModal');
+    const closeApplyModal = document.getElementById('closeApplyModal');
+
+    document.querySelectorAll('[data-open-apply]').forEach((button) => {
+      button.addEventListener('click', () => {
+        setTrackingFields();
+        applyModal.classList.add('open');
+        applyModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    closeApplyModal.addEventListener('click', () => {
+      applyModal.classList.remove('open');
+      applyModal.setAttribute('aria-hidden', 'true');
+    });
+
+    applyModal.addEventListener('click', (event) => {
+      if (event.target === applyModal) {
+        applyModal.classList.remove('open');
+        applyModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        applyModal.classList.remove('open');
+        applyModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    applyContent();
+    loadContent();
+  </script>
+</body>
+</html>

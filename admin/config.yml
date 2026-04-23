@@ -1,0 +1,87 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Public Speaking Masterclass"
+        name: "public_speaking_masterclass"
+        file: "content/public-speaking-masterclass.json"
+        format: "json"
+        fields:
+          - { label: "Header Contact", name: "headerContact", widget: "string" }
+          - { label: "Hero Eyebrow", name: "heroEyebrow", widget: "string" }
+          - { label: "Hero Title", name: "heroTitle", widget: "string" }
+          - { label: "Hero Urgency", name: "heroUrgency", widget: "string" }
+          - { label: "Hero Lead", name: "heroLead", widget: "text" }
+          - { label: "Hero Card 1 Title", name: "point1Title", widget: "string" }
+          - { label: "Hero Card 1 Text", name: "point1Text", widget: "text" }
+          - { label: "Hero Card 2 Title", name: "point2Title", widget: "string" }
+          - { label: "Hero Card 2 Text", name: "point2Text", widget: "text" }
+          - { label: "Hero Card 3 Title", name: "point3Title", widget: "string" }
+          - { label: "Hero Card 3 Text", name: "point3Text", widget: "text" }
+          - { label: "Hero Card 4 Title", name: "point4Title", widget: "string" }
+          - { label: "Hero Card 4 Text", name: "point4Text", widget: "text" }
+          - { label: "Impact Title", name: "impactTitle", widget: "string" }
+          - { label: "Impact Bullet 1", name: "impact1", widget: "text" }
+          - { label: "Impact Bullet 2", name: "impact2", widget: "text" }
+          - { label: "Impact Bullet 3", name: "impact3", widget: "text" }
+          - { label: "Impact Note", name: "impactNote", widget: "text" }
+          - { label: "Focus Kicker", name: "focusKicker", widget: "string" }
+          - { label: "Focus Title", name: "focusTitle", widget: "string" }
+          - { label: "Focus Text", name: "focusText", widget: "text" }
+          - { label: "Skill 1 Title", name: "skill1Title", widget: "string" }
+          - { label: "Skill 1 Text", name: "skill1Text", widget: "text" }
+          - { label: "Skill 2 Title", name: "skill2Title", widget: "string" }
+          - { label: "Skill 2 Text", name: "skill2Text", widget: "text" }
+          - { label: "Skill 3 Title", name: "skill3Title", widget: "string" }
+          - { label: "Skill 3 Text", name: "skill3Text", widget: "text" }
+          - { label: "Skill 4 Title", name: "skill4Title", widget: "string" }
+          - { label: "Skill 4 Text", name: "skill4Text", widget: "text" }
+          - { label: "Who It's For", name: "whoItsFor", widget: "text" }
+          - { label: "Program Kicker", name: "programKicker", widget: "string" }
+          - { label: "Program Title", name: "programTitle", widget: "string" }
+          - { label: "Program Text", name: "programText", widget: "text" }
+          - { label: "Families Title", name: "familiesTitle", widget: "string" }
+          - { label: "Format Row", name: "rowFormat", widget: "text" }
+          - { label: "Objective Row", name: "rowObjective", widget: "text" }
+          - { label: "Use Cases Row", name: "rowUseCases", widget: "text" }
+          - { label: "Signature Outcome Row", name: "rowOutcome", widget: "text" }
+          - { label: "Tag 1", name: "tag1", widget: "string" }
+          - { label: "Tag 2", name: "tag2", widget: "string" }
+          - { label: "Tag 3", name: "tag3", widget: "string" }
+          - { label: "Tag 4", name: "tag4", widget: "string" }
+          - { label: "Mentor Label", name: "mentorLabel", widget: "string" }
+          - { label: "Mentor Name", name: "mentorName", widget: "string" }
+          - { label: "Mentor Subtitle", name: "mentorSubtitle", widget: "string" }
+          - { label: "Mentor Credential 1", name: "mentor1", widget: "text" }
+          - { label: "Mentor Credential 2", name: "mentor2", widget: "text" }
+          - { label: "Mentor Credential 3", name: "mentor3", widget: "text" }
+          - { label: "Mentor Credential 4", name: "mentor4", widget: "text" }
+          - { label: "Mentor Credential 5", name: "mentor5", widget: "text" }
+          - { label: "Mentor Credential 6", name: "mentor6", widget: "text" }
+          - { label: "Outcomes Kicker", name: "outcomesKicker", widget: "string" }
+          - { label: "Outcomes Title", name: "outcomesTitle", widget: "string" }
+          - { label: "Outcomes Text", name: "outcomesText", widget: "text" }
+          - { label: "Outcome 1 Title", name: "outcome1Title", widget: "string" }
+          - { label: "Outcome 1 Text", name: "outcome1Text", widget: "text" }
+          - { label: "Outcome 2 Title", name: "outcome2Title", widget: "string" }
+          - { label: "Outcome 2 Text", name: "outcome2Text", widget: "text" }
+          - { label: "Outcome 3 Title", name: "outcome3Title", widget: "string" }
+          - { label: "Outcome 3 Text", name: "outcome3Text", widget: "text" }
+          - { label: "Stage Title", name: "stageTitle", widget: "string" }
+          - { label: "Stage Text", name: "stageText", widget: "text" }
+          - { label: "CTA Badge", name: "ctaBadge", widget: "string" }
+          - { label: "CTA Title", name: "ctaTitle", widget: "string" }
+          - { label: "CTA Text", name: "ctaText", widget: "text" }
+          - { label: "Phone", name: "phoneDisplay", widget: "string" }
+          - { label: "Website", name: "websiteDisplay", widget: "string" }
+          - { label: "Location", name: "locationDisplay", widget: "text" }
+          - { label: "Next Step", name: "nextStepText", widget: "text" }
